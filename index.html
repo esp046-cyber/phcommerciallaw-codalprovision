@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH Commercial Law Codal 2026</title>
+    <style>
+        * {
+            margin: 1%;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e27;
+            color: #e8eaf6;
+            line-height: 1.5;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            padding: 12px 1%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 0;
+        }
+        
+        .stats {
+            font-size: 0.7rem;
+            color: #90caf9;
+            margin-top: 4px;
+        }
+        
+        .search-box {
+            margin: 10px 1% 0;
+            position: relative;
+        }
+        
+        #searchInput {
+            width: 98%;
+            padding: 10px 12px;
+            border: 2px solid #3f51b5;
+            border-radius: 8px;
+            background: #1a1f3a;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        
+        #searchInput:focus {
+            outline: none;
+            border-color: #5c6bc0;
+            box-shadow: 0 0 0 3px rgba(92, 107, 192, 0.2);
+        }
+        
+        .codal-grid {
+            display: grid;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .codal-card {
+            background: linear-gradient(135deg, #1e2749 0%, #2d3561 100%);
+            border-left: 4px solid #5c6bc0;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .codal-card:hover {
+            transform: translateX(4px);
+            border-left-color: #7986cb;
+            box-shadow: 0 4px 12px rgba(92, 107, 192, 0.3);
+        }
+        
+        .codal-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #90caf9;
+            margin-bottom: 4px;
+        }
+        
+        .codal-subtitle {
+            font-size: 0.75rem;
+            color: #b0bec5;
+        }
+        
+        .provisions {
+            display: none;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #3f51b5;
+        }
+        
+        .provision {
+            background: #141830;
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 6px;
+            border-left: 3px solid #4caf50;
+        }
+        
+        .provision-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #81c784;
+            margin-bottom: 4px;
+        }
+        
+        .provision-text {
+            font-size: 0.8rem;
+            color: #cfd8dc;
+            line-height: 1.6;
+        }
+        
+        .section-num {
+            display: inline-block;
+            background: #1a237e;
+            color: #90caf9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-right: 6px;
+            font-weight: 600;
+        }
+        
+        .expanded {
+            border-left-color: #4caf50;
+        }
+        
+        .expanded .provisions {
+            display: block;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 20px;
+            color: #78909c;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🇵🇭 2026 Philippine Commercial Law Codal</h1>
+        <div class="stats">17 Major Codes | 140+ Key Provisions</div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search provisions, sections, keywords...">
+        </div>
+    </div>
+    
+    <div class="codal-grid" id="codalGrid"></div>
+    <div class="no-results" id="noResults" style="display:none;">No matching provisions found</div>
+
+    <script>
+        const codalData = [
+            {
+                title: "Revised Corporation Code (R.A. 11232)",
+                subtitle: "Effective 2019 | Corporate Formation & Governance",
+                provisions: [
+                    {section: "Sec. 5", title: "Classes of Corporations", text: "Stock and non-stock corporations. Stock corporations are those which have capital stock divided into shares and are authorized to distribute dividends and allotments of surplus profits."},
+                    {section: "Sec. 10", title: "Number of Incorporators", text: "Any person, partnership, association or corporation may organize a corporation by filing articles of incorporation. Minimum of 2, maximum of 15 incorporators required."},
+                    {section: "Sec. 11", title: "Corporate Term", text: "A corporation shall exist for a period not exceeding 99 years from date of incorporation unless sooner dissolved or term extended."},
+                    {section: "Sec. 22", title: "Minimum Capital Stock", text: "No minimum capital stock required except as otherwise specifically provided by special law."},
+                    {section: "Sec. 23", title: "Board of Directors/Trustees", text: "Corporate powers exercised by board. Directors: minimum 5, maximum 15. Independent directors required for publicly-listed companies."},
+                    {section: "Sec. 43", title: "Power to Declare Dividends", text: "Board may declare dividends out of unrestricted retained earnings, payable in cash, property, or stock to stockholders."},
+                    {section: "Sec. 74", title: "Books of Minutes", text: "Corporation shall keep books of minutes of stockholder/member meetings, board meetings, and executive committee meetings."},
+                    {section: "Sec. 96", title: "Appraisal Right", text: "Stockholders have right to dissent and demand payment of fair value of shares in case of: amendment of articles adversely affecting rights, sale of all/substantially all assets, merger, consolidation."}
+                ]
+            },
+            {
+                title: "Negotiable Instruments Law (Act 2031)",
+                subtitle: "Checks, Promissory Notes, Bills of Exchange",
+                provisions: [
+                    {section: "Sec. 1", title: "Negotiable Instrument Defined", text: "An instrument to be negotiable must: (1) be in writing and signed; (2) contain unconditional promise/order to pay sum certain in money; (3) be payable on demand or at fixed/determinable future time; (4) be payable to order or bearer; (5) designate payee with reasonable certainty."},
+                    {section: "Sec. 14", title: "When Date May Be Inserted", text: "Where undated instrument is delivered, holder may insert true date of delivery or any date prior thereto."},
+                    {section: "Sec. 24", title: "Date of Maturity", text: "Instrument payable at fixed period: matures on corresponding date. If no corresponding date, on last day of month."},
+                    {section: "Sec. 52", title: "What Constitutes Holder in Due Course", text: "Holder in due course is one who takes instrument: (1) complete and regular on its face; (2) before overdue; (3) in good faith and for value; (4) without notice of infirmity or defect in title."},
+                    {section: "Sec. 59", title: "Liability of Accommodation Party", text: "Accommodation party liable on instrument to holder for value, even though holder knew of accommodation."},
+                    {section: "Sec. 185", title: "Check Defined", text: "A check is a bill of exchange drawn on a bank payable on demand. Provisions applicable to bills payable on demand apply to checks."},
+                    {section: "Sec. 186", title: "Certification of Check", text: "Certification equivalent to acceptance. Bank becomes liable. Drawer and all prior indorsers discharged."}
+                ]
+            },
+            {
+                title: "Insurance Code (P.D. 612 as amended)",
+                subtitle: "Regulation of Insurance Business",
+                provisions: [
+                    {section: "Sec. 2", title: "Insurance Contract Defined", text: "Agreement whereby one undertakes for consideration to indemnify another against loss, damage or liability arising from unknown or contingent event."},
+                    {section: "Sec. 3", title: "Insurable Interest", text: "Every person has insurable interest in: (1) own life and health; (2) life of another on whom he depends for support; (3) property in which he has legal or equitable interest."},
+                    {section: "Sec. 27", title: "Concealment Defined", text: "Neglect to communicate that which a party knows and ought to communicate. Material concealment entitles injured party to rescind contract."},
+                    {section: "Sec. 44", title: "Representations Must Be True", text: "Representation must be substantially true. Materiality to be determined by probable and reasonable influence on party to enter contract."},
+                    {section: "Sec. 64", title: "Notice of Loss", text: "When insured has knowledge of loss, he shall give notice thereof to insurer without unnecessary delay."},
+                    {section: "Sec. 186", title: "Marine Insurance Defined", text: "Contract whereby one undertakes to indemnify another against marine losses incident to marine adventure."},
+                    {section: "Sec. 212", title: "Measure of Indemnity", text: "In valued policy, value fixed is conclusive between parties. In open policy, measure of indemnity is extent of interest at time of loss."}
+                ]
+            },
+            {
+                title: "Civil Code - Obligations & Contracts",
+                subtitle: "Book IV: General Principles of Contracts",
+                provisions: [
+                    {section: "Art. 1305", title: "Contract Defined", text: "Meeting of minds between two persons whereby one binds himself to give something or render service to another for consideration."},
+                    {section: "Art. 1318", title: "Requisites of Valid Contract", text: "(1) Consent of contracting parties; (2) Object certain which is subject matter; (3) Cause of obligation established."},
+                    {section: "Art. 1356", title: "Freedom of Form", text: "Contracts are obligatory in whatever form they may have been entered into, provided all essential requisites are present."},
+                    {section: "Art. 1370", title: "Contract Interpretation", text: "If terms clear, literal meaning prevails. If words ambiguous, intention of parties shall prevail."},
+                    {section: "Art. 1159", title: "Obligations Arising", text: "Obligations arise from: (1) law; (2) contracts; (3) quasi-contracts; (4) acts or omissions punished by law; (5) quasi-delicts."},
+                    {section: "Art. 1191", title: "Power to Rescind", text: "Power to rescind obligations is implied in reciprocal ones, in case one obligors should not comply with what is incumbent upon him."},
+                    {section: "Art. 1234", title: "Creditor Rights on Breach", text: "If obligor fails to perform, creditor may: (1) compel specific performance; (2) allow third person to execute at debtor's expense; (3) indemnification."}
+                ]
+            },
+            {
+                title: "Banking Laws (R.A. 8791, R.A. 11211)",
+                subtitle: "General Banking Law & BSP Charter",
+                provisions: [
+                    {section: "Sec. 2", title: "Declaration of Policy", text: "State recognizes vital role of banks in providing efficient mechanism for saving mobilization and resource allocation. BSP shall provide policy direction in areas of money, banking and credit."},
+                    {section: "Sec. 23", title: "Prohibited Transactions", text: "Banks prohibited from: (1) purchasing own shares except to prevent loss; (2) purchasing shares of other banks; (3) engaging in real estate speculation."},
+                    {section: "Sec. 37", title: "Secrecy of Bank Deposits", text: "All deposits of whatever nature are absolutely confidential, except: (1) upon written consent; (2) impeachment cases; (3) bribery/dereliction cases; (4) deposit subject of litigation; (5) AMLA cases."},
+                    {section: "Sec. 55", title: "Prohibited Acts by Bank Directors", text: "Directors/officers shall not: (1) knowingly permit violation of law; (2) permit unsound banking practices; (3) conceal material facts about bank condition."},
+                    {section: "R.A. 11211", title: "DOSRI Rules", text: "Directors, Officers, Stockholders and Related Interests (DOSRI) loans subject to 15% aggregate ceiling of total loan portfolio or net worth, whichever is lower."},
+                    {section: "Sec. 30", title: "Single Borrower Limit", text: "Total amount of loans to any person shall not exceed 25% of net worth of lending bank, except as BSP may prescribe."},
+                    {section: "Sec. 47", title: "BSP Examination", text: "BSP may examine banks, their subsidiaries, affiliates at such times as it may deem necessary to determine condition and ability to comply with law."}
+                ]
+            },
+            {
+                title: "Securities Regulation Code (R.A. 8799)",
+                subtitle: "Capital Market Regulation & SEC Powers",
+                provisions: [
+                    {section: "Sec. 3", title: "Security Defined", text: "Shares, stocks, bonds, debentures, notes, evidences of indebtedness, or certificates of interest/participation in profit-sharing agreement. Investment contracts included."},
+                    {section: "Sec. 8", title: "Securities Registration", text: "Securities shall not be sold or offered for sale unless registered with SEC, except exempt securities or transactions."},
+                    {section: "Sec. 12", title: "Registration by Qualification", text: "Any security not exempt must be registered by qualification if issuer organized under Philippine laws."},
+                    {section: "Sec. 17", title: "Reportorial Requirements", text: "Issuers of registered securities must file annual reports, quarterly reports, and current reports of material events."},
+                    {section: "Sec. 23", title: "Insider Trading Prohibited", text: "Insiders forbidden from selling/buying securities while in possession of material non-public information. Violators liable for damages."},
+                    {section: "Sec. 26", title: "Manipulation of Securities", text: "Unlawful to: (1) create artificial price; (2) effect fictitious transactions; (3) disseminate false information; (4) engage in pump and dump schemes."},
+                    {section: "Sec. 54", title: "Penalty for Insider Trading", text: "Fine of not less than P500,000 but not more than P5,000,000 or imprisonment of 7-21 years, or both."}
+                ]
+            },
+            {
+                title: "Intellectual Property Code (R.A. 8293)",
+                subtitle: "Patents, Trademarks, Copyrights",
+                provisions: [
+                    {section: "Sec. 21", title: "Patentable Inventions", text: "Any technical solution of a problem in any field of human activity which is new, involves inventive step and industrially applicable."},
+                    {section: "Sec. 22", title: "Non-Patentable Inventions", text: "Not patentable: (1) discoveries, scientific theories, mathematical methods; (2) schemes, rules, methods for doing business; (3) programs for computers; (4) aesthetic creations; (5) plant/animal varieties."},
+                    {section: "Sec. 54", title: "Patent Term", text: "Patent shall be granted for 20 years from filing date, provided maintenance fees are paid."},
+                    {section: "Sec. 121", title: "Registrable Marks", text: "Any visible sign capable of distinguishing goods/services of enterprise may constitute trademark/service mark."},
+                    {section: "Sec. 145", title: "Rights Conferred by Registration", text: "Certificate of registration confers exclusive right to use mark in connection with goods/services. Term: 10 years, renewable indefinitely."},
+                    {section: "Sec. 172", title: "Copyrightable Works", text: "Copyright protects: books, pamphlets, articles, lectures, dramatic works, musical compositions, audiovisual works, photographic works, software, compilations."},
+                    {section: "Sec. 213", title: "Fair Use", text: "Fair use of copyrighted work for criticism, comment, news reporting, teaching, scholarship, or research is not infringement."}
+                ]
+            },
+            {
+                title: "Electronic Commerce Act (R.A. 8792)",
+                subtitle: "E-Signatures, E-Documents, Cybercrime",
+                provisions: [
+                    {section: "Sec. 6", title: "Legal Recognition of Data Messages", text: "Information shall not be denied legal effect, validity or enforceability solely on grounds that it is in form of electronic data message."},
+                    {section: "Sec. 7", title: "Legal Recognition of E-Signatures", text: "Electronic signatures in data messages shall be equivalent to handwritten signature if: (1) signature method reliable; (2) appropriate under circumstances."},
+                    {section: "Sec. 8", title: "Electronic Document as Best Evidence", text: "Electronic document shall be best evidence of agreement/transaction if it reflects accurately information and is accessible for subsequent reference."},
+                    {section: "Sec. 12", title: "Retention of E-Documents", text: "Legal requirements to retain documents satisfied by retaining electronic documents if: (1) accessible; (2) format maintained; (3) person identified; (4) integrity maintained."},
+                    {section: "Sec. 33", title: "Penalties - Hacking", text: "Accessing computer system without authorization: imprisonment of 6 months to 3 years or fine of P100,000 to P300,000 or both."},
+                    {section: "Sec. 33(a)", title: "Piracy", text: "Unauthorized copying of software, technical documentation: imprisonment of 6 months to 3 years or fine of P50,000 to P200,000 or both."},
+                    {section: "Sec. 5(j)", title: "E-Contract Formation", text: "Contract formation valid even if done electronically, provided all essential requisites under Civil Code are present."}
+                ]
+            },
+            {
+                title: "Transportation Law (Civil Code)",
+                subtitle: "Common Carriers, Maritime Commerce, Charter Parties",
+                provisions: [
+                    {section: "Art. 1732", title: "Common Carrier Defined", text: "Persons, corporations, firms or associations engaged in business of carrying or transporting passengers or goods by land, water, or air for compensation, offering services to public."},
+                    {section: "Art. 1733", title: "Extraordinary Diligence", text: "Common carriers from nature of business and for public policy are bound to observe extraordinary diligence in vigilance over goods and safety of passengers."},
+                    {section: "Art. 1735", title: "Presumption of Negligence", text: "In case of loss, destruction or deterioration of goods, common carrier presumed to have been at fault or negligent unless proves it observed extraordinary diligence."},
+                    {section: "Art. 1755", title: "Common Carrier Liability for Acts of Employees", text: "Common carrier bound to carry passengers safely as far as human care and foresight can provide, using utmost diligence of very cautious persons."},
+                    {section: "Art. 1756", title: "Death or Injury to Passengers", text: "In case of death/injury to passengers, common carrier presumed negligent. Burden to prove extraordinary diligence rests upon carrier."},
+                    {section: "Art. 1766", title: "Charter Party Distinguished", text: "Contract by virtue of which entire vessel, or principal part thereof, is let to another person for voyage or period. Charterer not considered common carrier."},
+                    {section: "Art. 587", title: "Bill of Lading", text: "Written acknowledgment of receipt of goods and agreement to transport and deliver them at specified place to person named or on his order. Document of title."}
+                ]
+            },
+            {
+                title: "Partnership & Agency (Civil Code)",
+                subtitle: "Partnership Formation, Rights, Dissolution, Agency",
+                provisions: [
+                    {section: "Art. 1767", title: "Partnership Defined", text: "Contract whereby two or more persons bind themselves to contribute money, property or industry to common fund, with intention of dividing profits among themselves."},
+                    {section: "Art. 1769", title: "Partnership Juridical Personality", text: "Partnership has juridical personality separate and distinct from that of each of the partners, even in case of failure to register."},
+                    {section: "Art. 1797", title: "Capitalist vs Industrial Partners", text: "Capitalist partner: one who contributes money or property. Industrial partner: one who contributes only his industry or personal service."},
+                    {section: "Art. 1806", title: "Partnership Property", text: "Property and rights acquired by partnership are partnership property. All that partnership acquires by its industry or work belongs to it."},
+                    {section: "Art. 1818", title: "Managing Partner Authority", text: "Every partner is agent of partnership for purpose of its business. Act of partner binds partnership unless no authority and third person knew restriction."},
+                    {section: "Art. 1868", title: "Agency Defined", text: "Contract whereby person binds himself to render some service or to do something in representation/on behalf of another with consent or authority of latter."},
+                    {section: "Art. 1884", title: "Scope of Agent's Authority", text: "Agent may execute acts necessary to accomplish purpose of agency. Acts beyond scope require special power of attorney."}
+                ]
+            },
+            {
+                title: "Sales & Lease (Civil Code)",
+                subtitle: "Contract of Sale, Lease, Warranty, Transfer of Ownership",
+                provisions: [
+                    {section: "Art. 1458", title: "Sale Defined", text: "Contract whereby one obligates himself to transfer ownership of and deliver determinate thing, and the other to pay therefor a price certain in money or its equivalent."},
+                    {section: "Art. 1477", title: "Ownership Transfer in Sale", text: "Ownership of thing sold transferred to vendee upon actual or constructive delivery thereof."},
+                    {section: "Art. 1495", title: "Unpaid Seller's Rights", text: "Subject to provisions of law, notwithstanding that ownership has passed, unpaid seller has: (1) lien on goods; (2) right to stop goods in transit; (3) right of resale."},
+                    {section: "Art. 1547", title: "Express Warranty", text: "Seller expressly warrants: (1) title is good and transfer rightful; (2) goods free from any charge or encumbrance; (3) buyer shall peacefully possess goods."},
+                    {section: "Art. 1561", title: "Warranty Against Hidden Defects", text: "Vendor bound to warrant thing sold against any hidden faults/defects rendering it unfit for use intended, or diminishing fitness to such degree buyer would not have bought it."},
+                    {section: "Art. 1642", title: "Lease Defined", text: "Contract by which one of parties binds himself to give to another enjoyment/use of thing for price certain and for period which may be definite or indefinite."},
+                    {section: "Art. 1654", title: "Lessor's Obligations", text: "Lessor obliged: (1) deliver thing object of contract; (2) make necessary repairs; (3) maintain lessee in peaceful possession; (4) answer for warranty against hidden defects."}
+                ]
+            },
+            {
+                title: "Credit Transactions (Civil Code)",
+                subtitle: "Pledge, Mortgage, Chattel Mortgage, Guaranty, Suretyship",
+                provisions: [
+                    {section: "Art. 2085", title: "Pledge & Mortgage Defined", text: "Pledge: movable personal property delivered to creditor as security. Mortgage: immovable property recorded in Registry of Property. Chattel mortgage: movable personal property without delivery."},
+                    {section: "Art. 2087", title: "Subsidiary Nature", text: "It is essence of these contracts that when principal obligation becomes due, things pledged or mortgaged may be alienated for payment to creditor."},
+                    {section: "Art. 2124", title: "Pledge Requisites", text: "For pledge to be valid: (1) constituted to secure fulfillment of principal obligation; (2) pledgor must be absolute owner; (3) persons have free disposal of property."},
+                    {section: "Art. 2125", title: "Pledge Formalities", text: "Pledge may cover all kinds of personal property movable by their nature. When pledge is movable, delivery necessary. Stocks/bonds: endorsement required."},
+                    {section: "Art. 2047", title: "Guaranty & Suretyship Defined", text: "Guaranty: contract whereby person binds himself to creditor to fulfill obligation of principal debtor in case latter should fail to do so. Surety: primary liability with debtor."},
+                    {section: "Art. 2058", title: "Guarantor's Benefit of Excussion", text: "Guarantor cannot be compelled to pay creditor unless latter has exhausted all property of debtor and resorted to all legal remedies against debtor."},
+                    {section: "Art. 2131", title: "Real Estate Mortgage", text: "Mortgage directly and immediately subjects property upon which constituted to fulfillment of obligation for whose security it was constituted."}
+                ]
+            },
+            {
+                title: "Trust Receipts Law (P.D. 115)",
+                subtitle: "Import/Export Financing, Security Arrangements",
+                provisions: [
+                    {section: "Sec. 4", title: "Trust Receipt Defined", text: "Written arrangement whereby bank/financier releases goods, documents or instruments to importer/dealer (entrustee) who holds them in trust for bank, to sell and remit proceeds or return goods if unsold."},
+                    {section: "Sec. 5", title: "Security Transaction", text: "Trust receipt transaction deemed a security transaction to extent of security interest represented by goods. Security interest deemed perfected when transaction executed."},
+                    {section: "Sec. 7", title: "Rights of Entrustee", text: "Until goods sold or otherwise disposed of in accordance with terms, entrustee holds good in trust for entruster and title passes to entrustee only to extent of security interest."},
+                    {section: "Sec. 8", title: "Obligations of Entrustee", text: "Entrustee shall: (1) hold goods in trust; (2) sell or dispose goods with due care; (3) remit proceeds to entruster; (4) return goods if unsold on maturity."},
+                    {section: "Sec. 13", title: "Penalty Clause - Estafa", text: "Failure of entrustee to account for goods or proceeds constitutes estafa under Art. 315(1)(b) of Revised Penal Code. Imprisonment: prision correccional to prision mayor."},
+                    {section: "Sec. 9", title: "Remedies of Entruster", text: "Upon default: entruster may cancel trust receipt, take possession of goods, sell and apply proceeds, or file criminal action for violation."}
+                ]
+            },
+            {
+                title: "Warehouse Receipts Law (Act 2137)",
+                subtitle: "Storage, Negotiability of Warehouse Receipts",
+                provisions: [
+                    {section: "Sec. 2", title: "Warehouse Receipt Defined", text: "Receipt issued by person engaged in business of storing goods for hire. Must contain: location, date, number, name of person from whom goods received, description of goods, rate of charges."},
+                    {section: "Sec. 27", title: "Negotiable vs Non-Negotiable", text: "Receipt negotiable if goods deliverable to bearer or to order of named person. Non-negotiable if goods deliverable to depositor or specified person only."},
+                    {section: "Sec. 41", title: "Warehouseman's Liability", text: "Warehouseman liable for loss or injury to goods caused by his failure to exercise such care in regard to them as reasonably careful owner would exercise."},
+                    {section: "Sec. 28", title: "Negotiation by Delivery", text: "Negotiable receipt may be negotiated by delivery where by terms goods deliverable to bearer, or where indorsed in blank or to bearer."},
+                    {section: "Sec. 58", title: "Warehouseman's Lien", text: "Subject to provisions on negotiable receipts, warehouseman has lien on goods deposited for all lawful charges for storage and preservation."}
+                ]
+            },
+            {
+                title: "Foreign Investments Act (R.A. 7042 as amended)",
+                subtitle: "Foreign Equity Restrictions, Negative List",
+                provisions: [
+                    {section: "Sec. 3", title: "Foreign Investment Policy", text: "Foreign investments admitted in all areas of economic activity except: (a) Foreign Investment Negative List A - restricted by mandate of Constitution/law; (b) List B - for reasons of security, defense, risk to health, morals, protection of SMEs."},
+                    {section: "Sec. 8", title: "Export Enterprise Incentives", text: "Export enterprises with foreign ownership may be registered regardless of extent of foreign equity if: (a) export at least 60% of production; (b) advanced technology; (c) employ at least 50 direct employees."},
+                    {section: "List A", title: "Constitutional Restrictions", text: "Mass media (except recording), practice of professions, retail trade enterprises with paid-up capital below USD2.5M, cooperatives, private security agencies, small-scale mining, utilization of marine resources, cockpits, nuclear weapons, firecrackers."},
+                    {section: "List B", title: "Security/Defense Limitations", text: "Manufacture, repair, storage of firearms/ammunition (40% foreign equity max), domestic market enterprises with paid-up capital less than USD200K (0% foreign equity)."},
+                    {section: "Sec. 5", title: "Minimum Capital Requirement", text: "Foreign-owned domestic market enterprises: minimum USD200K paid-up capital. If advanced technology or employs at least 50 direct employees: minimum USD100K."},
+                    {section: "Sec. 9", title: "Repatriation of Investments", text: "Foreign investors allowed to repatriate entire proceeds of liquidation of investment in freely convertible currency at exchange rate prevailing at time of repatriation."}
+                ]
+            },
+            {
+                title: "Competition Act (R.A. 10667)",
+                subtitle: "Anti-Trust, Merger Control, Prohibited Agreements",
+                provisions: [
+                    {section: "Sec. 14", title: "Anti-Competitive Agreements Prohibited", text: "Agreements between competitors restricting competition as to price, limiting production/markets/technical development, dividing markets, bid rigging - per se prohibited. Vertical agreements with substantial adverse effect prohibited."},
+                    {section: "Sec. 15", title: "Abuse of Dominant Position", text: "Abuse of dominant position prohibited: predatory pricing, limiting production/services to prejudice consumers, unjustified refusal to deal, making supply subject to unrelated conditions."},
+                    {section: "Sec. 16", title: "Review of Mergers", text: "Mergers exceeding threshold must notify Philippine Competition Commission within 30 days from execution. Threshold: aggregate value over P6 billion; party's assets/revenues over P2 billion; another party's assets/revenues over P500 million."},
+                    {section: "Sec. 17", title: "Merger Prohibition", text: "Merger prohibited if it substantially prevents/lessens/restricts competition, or tends to create monopoly. Efficiency gains may justify if benefits outweigh anti-competitive effects."},
+                    {section: "Sec. 29", title: "Administrative Penalties", text: "For violations: fine up to P250 million. For non-compliance with orders: P50K-P2M per day. Criminal penalties: imprisonment 2-7 years."},
+                    {section: "Sec. 12", title: "Market Definition", text: "Relevant market determined by considering substitutability/interchangeability between products/services, geographic area where competitive conditions sufficiently homogeneous."}
+                ]
+            },
+            {
+                title: "Data Privacy Act (R.A. 10173)",
+                subtitle: "Personal Data Protection in Commerce",
+                provisions: [
+                    {section: "Sec. 11", title: "General Data Privacy Principles", text: "Processing of personal information based on: transparency, legitimate purpose, proportionality. Collection limited to what necessary, relevant, not excessive in relation to declared purposes."},
+                    {section: "Sec. 12", title: "Criteria for Lawful Processing", text: "Personal information may be processed if: (a) consent of data subject; (b) necessary for fulfillment of contract; (c) compliance with legal obligation; (d) legitimate interests pursued."},
+                    {section: "Sec. 13", title: "Sensitive Personal Information", text: "Processing of race, ethnic origin, marital status, age, religion, health, genetic/sexual life, criminal records prohibited except with consent or authorized by law."},
+                    {section: "Sec. 16", title: "Data Subject Rights", text: "Right to: be informed, access, object to processing, erasure/blocking, rectification, data portability, damages. Controller must facilitate exercise of rights."},
+                    {section: "Sec. 20", title: "Security Measures", text: "Personal information controller must implement reasonable and appropriate organizational, physical, technical security measures to protect against unauthorized processing, natural dangers, unlawful access."},
+                    {section: "Sec. 25", title: "Penalties", text: "Unauthorized processing: imprisonment 1-3 years, fine P500K-P2M. Accessing due to negligence: imprisonment 1-6 years, fine P500K-P4M. Improper disposal: imprisonment 6 months-2 years, fine P100K-P500K."},
+                    {section: "Sec. 21", title: "Data Breach Notification", text: "Upon knowledge of breach, controller must notify National Privacy Commission and affected data subjects. Notification within 72 hours if sensitive personal information involved."}
+                ]
+            },
+            {
+                title: "Consumer Act (R.A. 7394)",
+                subtitle: "Consumer Protection, Product Safety, Warranties",
+                provisions: [
+                    {section: "Art. 51", title: "Product Quality & Safety", text: "All consumer products must meet quality and safety standards. Manufacturers/importers/distributors liable for defective products causing injury to consumers."},
+                    {section: "Art. 52", title: "Product Liability", text: "Manufacturer liable if product not reasonably safe for intended use. Importer/distributor/retailer severally liable. Defense: product met state of art at time of manufacture."},
+                    {section: "Art. 53", title: "Defenses in Product Liability", text: "Manufacturer not liable if: (a) did not manufacture/import/distribute; (b) defect did not exist when product left control; (c) consumer aware of defect; (d) product misused."},
+                    {section: "Art. 69", title: "Unfair/Unconscionable Sales Acts", text: "Prohibited: (a) passing off goods as another; (b) false/misleading advertisement; (c) using deceptive representation; (d) failure to comply with product information standards."},
+                    {section: "Art. 100", title: "Warranty Against Hidden Defects", text: "Implied warranty: goods merchantable and fit for ordinary purposes. Seller liable for hidden defects existing at time of sale, unless buyer aware or should have known."},
+                    {section: "Art. 110", title: "Sales Promotion Regulation", text: "Raffles, contests, premiums must be registered with DTI. Mechanics must be clearly disclosed. Prizes must be awarded within reasonable time."},
+                    {section: "Art. 159", title: "Consumer Complaint Mechanism", text: "DTI shall establish consumer complaint desks. Mediation/conciliation available. Consumer has option to file civil action or criminal complaint."}
+                ]
+            }
+        ];
+
+        const grid = document.getElementById('codalGrid');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+
+        function renderCodals(data) {
+            grid.innerHTML = '';
+            if (data.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+            noResults.style.display = 'none';
+            
+            data.forEach((codal, idx) => {
+                const card = document.createElement('div');
+                card.className = 'codal-card';
+                card.innerHTML = `
+                    <div class="codal-title">${codal.title}</div>
+                    <div class="codal-subtitle">${codal.subtitle}</div>
+                    <div class="provisions">
+                        ${codal.provisions.map(p => `
+                            <div class="provision">
+                                <div class="provision-title">
+                                    <span class="section-num">${p.section}</span>${p.title}
+                                </div>
+                                <div class="provision-text">${p.text}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => {
+                    card.classList.toggle('expanded');
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            if (!query) {
+                renderCodals(codalData);
+                return;
+            }
+            
+            const filtered = codalData.map(codal => {
+                const matchingProvisions = codal.provisions.filter(p => 
+                    p.section.toLowerCase().includes(query) ||
+                    p.title.toLowerCase().includes(query) ||
+                    p.text.toLowerCase().includes(query)
+                );
+                
+                if (matchingProvisions.length > 0 || 
+                    codal.title.toLowerCase().includes(query) ||
+                    codal.subtitle.toLowerCase().includes(query)) {
+                    return {
+                        ...codal,
+                        provisions: matchingProvisions.length > 0 ? matchingProvisions : codal.provisions
+                    };
+                }
+                return null;
+            }).filter(Boolean);
+            
+            renderCodals(filtered);
+        });
+
+        renderCodals(codalData);
+    </script>
+</body>
+</html>
